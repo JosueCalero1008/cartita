@@ -13,7 +13,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=28">
 
 </head>
 
@@ -21,10 +21,30 @@
 
   <div id="overlaySi" class="overlay-si oculto"></div>
 
-  <audio id="musicaCarta" src="audio/instrumental.mp3" loop></audio>
-  <audio id="musicaFinal" src="audio/como-tu.mp3" loop></audio>
-  <audio id="sonidoFeliz" src="audio/feliz.mp3"></audio>
-  <audio id="sonidoTriste" src="audio/triste.mp3"></audio>
+
+  <!-- MÚSICA -->
+
+  <audio id="musicaCarta"
+         src="audio/amor-delbueno.mp3?v=28"
+         preload="metadata"
+         loop></audio>
+
+  <audio id="musicaOjitos"
+         src="audio/aloh.mp3?v=28"
+         preload="metadata"
+         loop></audio>
+
+  <audio id="musicaFinal"
+         src="audio/como-tu.mp3?v=28"
+         preload="metadata"
+         loop></audio>
+
+  <audio id="sonidoFeliz"
+         src="audio/feliz.mp3"></audio>
+
+  <audio id="sonidoTriste"
+         src="audio/triste.mp3"></audio>
+
 
   <main class="contenedor">
 
@@ -44,7 +64,9 @@
       </h1>
 
       <p>
-        Si pudieras leer mis pensamientos, entenderías todo lo que mi corazón siente por ti.
+        Si pudieras leer mis pensamientos,
+        entenderías todo lo que mi corazón
+        siente por ti.
       </p>
 
       <div class="sobre" onclick="iniciarExperiencia()">
@@ -81,18 +103,17 @@
         <div class="papel-carta">
 
           <div class="texto-carta">
-
             <p id="textoCarta"></p>
-
           </div>
 
         </div>
 
       </div>
 
-      <div id="continuarFinal" class="continuar-final oculto">
+      <div id="continuarFinal"
+           class="continuar-final oculto">
 
-        <button onclick="mostrarPantalla('ojitos')">
+        <button onclick="irAOjitos()">
           Aún tengo una sorpresa para ti... ❤️
         </button>
 
@@ -114,151 +135,117 @@
 
       <p class="dedicatoria-ojitos">
 
-        Hay millones de miradas en este mundo, pero no sé qué tienen tus ojitos que podría pasar horas admirándolos.
+        Hay millones de miradas en este mundo,
+        pero no sé qué tienen tus ojitos que
+        podría pasar horas admirándolos.
 
         <br><br>
 
-        Si me preguntaran cuál es mi color favorito, probablemente terminaría describiendo el color de tus ojos.
+        Si me preguntaran cuál es mi color
+        favorito, probablemente terminaría
+        describiendo el color de tus ojos.
 
       </p>
 
 
-      <!-- FOTOGRAFÍAS ESTILO POLAROID -->
-
       <div class="galeria-anto">
 
         <figure>
-
-          <img
-            src="img/antofto/foto1.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto1.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Mi mirada favorita
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto2.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto2.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Esos ojitos...
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto3.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto3.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Mi niña hermosa
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto4.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto4.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Mi churona favorita
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto5.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto5.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Qué preciosa eres
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto6.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto6.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Me encantas
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto7.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto7.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Mis ojitos favoritos
           </figcaption>
-
         </figure>
 
 
         <figure>
-
-          <img
-            src="img/antofto/foto8.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto8.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Mi pensamiento bonito
           </figcaption>
-
         </figure>
 
 
         <figure class="foto-nueve">
-
-          <img
-            src="img/antofto/foto9.webp"
-            alt="Anto"
-            loading="lazy"
-          >
+          <img src="img/antofto/foto9.webp"
+               alt="Anto"
+               loading="lazy">
 
           <figcaption>
             Siempre tú. ❤️
           </figcaption>
-
         </figure>
 
       </div>
@@ -266,17 +253,18 @@
 
       <p class="dedicatoria-ojitos">
 
-        Qué bonito sería despertar algún día y que tus ojitos fueran lo primero que pudiera ver.
+        Qué bonito sería despertar algún día
+        y que tus ojitos fueran lo primero
+        que pudiera ver.
 
         <br><br>
 
-        Y qué bonito sería que, entre tantas miradas, la tuya fuera la que me acompañara durante muchos años.
+        Y qué bonito sería que, entre tantas
+        miradas, la tuya fuera la que me
+        acompañara durante muchos años.
 
       </p>
 
-
-
-      <!-- CORAZÓN SEPARADOR -->
 
       <div class="separador-corazon">
         ♥
@@ -311,28 +299,43 @@
 
         <p class="dedicatoria-ojitos">
 
-          Si pudieras verte por un instante a través de mis ojos, entenderías por qué me encantas tanto.
+          Si pudieras verte por un instante
+          a través de mis ojos, entenderías
+          por qué me encantas tanto.
 
           <br><br>
 
-          Podría escribir miles de palabras sobre lo hermosa que eres, pero ninguna sería suficiente para explicar todo lo que veo en ti.
+          Podría escribir miles de palabras
+          sobre lo hermosa que eres, pero
+          ninguna sería suficiente para
+          explicar todo lo que veo en ti.
 
           <br><br>
 
-          Porque no son solamente tus ojitos, tu sonrisa o tus churitos. Es tu manera de ser, tus ocurrencias y todos esos pequeños detalles que he conocido durante estos ocho meses.
+          Porque no son solamente tus
+          ojitos, tu sonrisa o tus churitos.
+          Es tu manera de ser, tus ocurrencias
+          y todos esos pequeños detalles que
+          he conocido durante estos ocho meses.
 
           <br><br>
 
-          Me gustas por quien eres, por lo que me haces sentir y por esa manera tan tuya de quedarte en mis pensamientos.
+          Me gustas por quien eres, por lo
+          que me haces sentir y por esa
+          manera tan tuya de quedarte en
+          mis pensamientos.
 
           <br><br>
 
-          Entre tantas cosas bonitas que existen en este mundo, tú sigues siendo una de mis favoritas.
+          Entre tantas cosas bonitas que
+          existen en este mundo, tú sigues
+          siendo una de mis favoritas.
 
           <br><br>
 
           <strong>
-            Qué bonito es estar enamorado de ti, Anto. ❤️
+            Qué bonito es estar enamorado
+            de ti, Anto. ❤️
           </strong>
 
         </p>
@@ -360,17 +363,26 @@
 
       <p class="pregunta-final">
 
-        La primera vez las cosas no pudieron darse como hubiera querido, pero después de ocho meses, mi corazón sigue sintiendo lo mismo por ti.
+        La primera vez las cosas no pudieron
+        darse como hubiera querido, pero
+        después de ocho meses, mi corazón
+        sigue sintiendo lo mismo por ti.
 
         <br><br>
 
-        Esta vez quiero que nos demos la oportunidad de vivir todos esos momentos bonitos que tantas veces imaginé contigo.
+        Esta vez quiero que nos demos la
+        oportunidad de vivir todos esos
+        momentos bonitos que tantas veces
+        imaginé contigo.
 
         <br><br>
 
-        Quiero demostrarte con hechos todo aquello que las palabras no consiguen expresar.
+        Quiero demostrarte con hechos todo
+        aquello que las palabras no
+        consiguen expresar.
 
       </p>
+
 
       <h2 class="gran-pregunta">
         ¿Lo intentamos? ❤️
@@ -379,11 +391,13 @@
 
       <div class="botones-respuesta">
 
-        <button class="btn-si" onclick="respuestaSi()">
+        <button class="btn-si"
+                onclick="respuestaSi()">
           Sí, intentémoslo ❤️
         </button>
 
-        <button class="btn-no" onclick="respuestaNo()">
+        <button class="btn-no"
+                onclick="respuestaNo()">
           No
         </button>
 
@@ -391,12 +405,13 @@
 
 
 
-      <!-- RESPUESTA SÍ: BEBÉ FELIZ -->
+      <!-- RESPUESTA SÍ -->
 
-      <div id="mensajeSi" class="mensaje-final mensaje-si oculto">
+      <div id="mensajeSi"
+           class="mensaje-final mensaje-si oculto">
 
         <img
-          src="img/final.jpg?v=19"
+          src="img/final.jpg?v=28"
           alt="Bebé feliz"
           class="foto-final foto-zoom"
         >
@@ -429,12 +444,13 @@
 
 
 
-      <!-- RESPUESTA NO: BEBÉ TRISTE -->
+      <!-- RESPUESTA NO -->
 
-      <div id="mensajeNo" class="mensaje-final oculto">
+      <div id="mensajeNo"
+           class="mensaje-final oculto">
 
         <img
-          src="img/no.jpg?v=19"
+          src="img/no.jpg?v=28"
           alt="Bebé triste"
           class="foto-final"
         >
@@ -451,7 +467,7 @@
 
   </main>
 
-  <script src="script.js?v=19"></script>
+  <script src="script.js?v=28"></script>
 
 </body>
 </html>
