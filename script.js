@@ -1,7 +1,15 @@
 let cartaEscrita = false;
-let siEscrito = false;
-let noEscrito = false;
 let experienciaIniciada = false;
+
+let transicionMusical = null;
+let musicaActual = null;
+
+const reducirMovimiento = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+
+// CARTA COMPLETA
 
 const cartaCompleta = `Para mi churona favorita. ❤️
 
@@ -91,7 +99,123 @@ Te amo muchísimo, mi Anto hermosa. ❤️
 Con amor, Josué.`;
 
 
+
+// CONTROL DE MÚSICA
+
+function cambiarMusica(id, volumen = 0.45) {
+
+  const nueva = document.getElementById(id);
+
+  if (!nueva) {
+    console.error("No se encontró el audio:", id);
+    return;
+  }
+
+  if (musicaActual === id && !nueva.paused) {
+    return;
+  }
+
+  clearInterval(transicionMusical);
+
+  const canciones = [
+    "musicaCarta",
+    "musicaOjitos",
+    "musicaFinal"
+  ];
+
+  canciones.forEach(nombre => {
+
+    const audio = document.getElementById(nombre);
+
+    if (audio && nombre !== id) {
+
+      audio.pause();
+
+      audio.currentTime = 0;
+
+    }
+
+  });
+
+  nueva.currentTime = 0;
+
+  nueva.volume = 0.05;
+
+  musicaActual = id;
+
+  nueva.play().then(() => {
+
+    if (musicaActual !== id) {
+      nueva.pause();
+      return;
+    }
+
+    transicionMusical = setInterval(() => {
+
+      if (musicaActual !== id) {
+
+        clearInterval(transicionMusical);
+
+        return;
+
+      }
+
+      nueva.volume = Math.min(
+        volumen,
+        nueva.volume + 0.05
+      );
+
+      if (nueva.volume >= volumen) {
+
+        clearInterval(transicionMusical);
+
+      }
+
+    }, 120);
+
+  }).catch(error => {
+
+    console.error(
+      "Error al reproducir la música:",
+      error
+    );
+
+  });
+}
+
+
+
+// DETENER MÚSICA
+
+function detenerMusica() {
+
+  clearInterval(transicionMusical);
+
+  musicaActual = null;
+
+  [
+    "musicaCarta",
+    "musicaOjitos",
+    "musicaFinal"
+  ].forEach(id => {
+
+    const audio = document.getElementById(id);
+
+    if (audio) {
+
+      audio.pause();
+
+      audio.currentTime = 0;
+
+    }
+
+  });
+}
+
+
+
 // INICIAR EXPERIENCIA
+// AMOR DEL BUENO
 
 function iniciarExperiencia() {
 
@@ -99,72 +223,14 @@ function iniciarExperiencia() {
 
   experienciaIniciada = true;
 
-  iniciarMusicaCarta();
+  cambiarMusica("musicaCarta", 0.45);
+
   abrirSobre();
 }
 
 
-// MÚSICA DE LA CARTA
 
-function iniciarMusicaCarta() {
-
-  const instrumental = document.getElementById("musicaCarta");
-  const comoTu = document.getElementById("musicaFinal");
-
-  comoTu.pause();
-  comoTu.currentTime = 0;
-
-  instrumental.volume = 0.32;
-
-  instrumental.play().catch(() => {});
-}
-
-
-// MÚSICA DEL FINAL
-
-function iniciarMusicaFinal() {
-
-  const instrumental = document.getElementById("musicaCarta");
-  const comoTu = document.getElementById("musicaFinal");
-
-  comoTu.currentTime = 0;
-  comoTu.volume = 0;
-
-  comoTu.play().catch(() => {});
-
-  const fade = setInterval(() => {
-
-    instrumental.volume = Math.max(
-      0,
-      instrumental.volume - 0.04
-    );
-
-    comoTu.volume = Math.min(
-      0.38,
-      comoTu.volume + 0.04
-    );
-
-    if (instrumental.volume === 0) {
-
-      instrumental.pause();
-      instrumental.currentTime = 0;
-
-    }
-
-    if (
-      comoTu.volume >= 0.38 &&
-      instrumental.volume === 0
-    ) {
-
-      clearInterval(fade);
-
-    }
-
-  }, 150);
-}
-
-
-// ABRIR SOBRE SIN ESCRITURA AUTOMÁTICA
+// ABRIR SOBRE
 
 function abrirSobre() {
 
@@ -180,9 +246,12 @@ function abrirSobre() {
 
       cartaEscrita = true;
 
-      const texto = document.getElementById("textoCarta");
+      const texto =
+        document.getElementById("textoCarta");
 
       texto.textContent = cartaCompleta;
+
+      texto.style.whiteSpace = "pre-wrap";
 
       document.getElementById("continuarFinal")
         .classList.remove("oculto");
@@ -193,63 +262,79 @@ function abrirSobre() {
 
     lanzarPetalos(25);
 
-  }, 1400);
+  }, reducirMovimiento.matches ? 0 : 1400);
 }
 
 
-// MOSTRAR GALERÍA
+
+// GALERÍA DE ANTO
+// ALOH ALOH
 
 function irAOjitos() {
 
   mostrarPantalla("ojitos");
 
+  cambiarMusica("musicaOjitos", 0.45);
+
   lanzarPetalos(35);
 }
 
 
-// MOSTRAR PREGUNTA FINAL
+
+// PREGUNTA FINAL
+// COMO TÚ
 
 function irAlFinal() {
 
   mostrarPantalla("final");
 
-  iniciarMusicaFinal();
+  cambiarMusica("musicaFinal", 0.45);
 
   lanzarPetalos(25);
 }
+
 
 
 // CAMBIAR DE PANTALLA
 
 function mostrarPantalla(id) {
 
-  document.querySelectorAll(".pantalla").forEach(pantalla => {
+  const destino = document.getElementById(id);
 
-    pantalla.classList.remove("activa");
+  if (!destino) {
 
-  });
+    console.error("No existe la pantalla:", id);
 
-  document.getElementById(id)
-    .classList.add("activa");
+    return;
 
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "instant"
-  });
+  }
+
+  document.querySelectorAll(".pantalla")
+    .forEach(pantalla => {
+
+      pantalla.classList.remove("activa");
+
+    });
+
+  destino.classList.add("activa");
+
+  window.scrollTo(0, 0);
 }
+
 
 
 // RESPUESTA SÍ
 
 function respuestaSi() {
 
-  navigator.vibrate?.([200, 100, 200]);
+  if (navigator.vibrate) {
+
+    navigator.vibrate([200, 100, 200]);
+
+  }
 
   document.getElementById("overlaySi")
     .classList.remove("oculto");
-
-  reproducirSonido("sonidoFeliz");
 
   document.getElementById("mensajeSi")
     .classList.remove("oculto");
@@ -257,15 +342,12 @@ function respuestaSi() {
   document.getElementById("mensajeNo")
     .classList.add("oculto");
 
-  lanzarPetalos(65);
+  cambiarMusica("musicaFinal", 0.45);
 
-  crearFuegosArtificiales();
+  reproducirSonido("sonidoFeliz");
 
-  if (!siEscrito) {
-
-    siEscrito = true;
-
-    document.getElementById("textoSi").textContent = `No sabes lo feliz que me hace saber que tú también quieres intentarlo.
+  document.getElementById("textoSi")
+    .textContent = `No sabes lo feliz que me hace saber que tú también quieres intentarlo.
 
 Después de ocho meses, por fin tenemos la oportunidad de escribir esa historia que tantas veces imaginé.
 
@@ -281,13 +363,22 @@ Que esta vez sea nuestra historia.
 
 Te amo, mi churona favorita. ❤️`;
 
-  }
+  lanzarPetalos(65);
 
-  document.getElementById("mensajeSi").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  crearFuegosArtificiales();
+
+  document.getElementById("mensajeSi")
+    .scrollIntoView({
+
+      behavior: reducirMovimiento.matches
+        ? "auto"
+        : "smooth",
+
+      block: "start"
+
+    });
 }
+
 
 
 // RESPUESTA NO
@@ -297,30 +388,32 @@ function respuestaNo() {
   document.getElementById("overlaySi")
     .classList.add("oculto");
 
-  reproducirSonido("sonidoTriste");
+  document.getElementById("mensajeSi")
+    .classList.add("oculto");
 
   document.getElementById("mensajeNo")
     .classList.remove("oculto");
 
-  document.getElementById("mensajeSi")
-    .classList.add("oculto");
+  detenerMusica();
 
-  lanzarPetalos(15);
+  reproducirSonido("sonidoTriste");
 
-  if (!noEscrito) {
-
-    noEscrito = true;
-
-    document.getElementById("textoNo").textContent =
+  document.getElementById("textoNo")
+    .textContent =
       "Gracias por tomarte el tiempo de leer todo lo que siento por ti. Hice esta carta con mucho amor y sinceridad. Respeto tu decisión y agradezco todos los momentos que hemos compartido, Anto. 🤍";
 
-  }
+  document.getElementById("mensajeNo")
+    .scrollIntoView({
 
-  document.getElementById("mensajeNo").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+      behavior: reducirMovimiento.matches
+        ? "auto"
+        : "smooth",
+
+      block: "start"
+
+    });
 }
+
 
 
 // EFECTOS DE SONIDO
@@ -331,20 +424,41 @@ function reproducirSonido(id) {
 
   if (!sonido) return;
 
-  sonido.currentTime = 0;
-  sonido.volume = 0.75;
+  ["sonidoFeliz", "sonidoTriste"]
+    .forEach(nombre => {
 
-  sonido.play().catch(() => {});
+      const efecto =
+        document.getElementById(nombre);
+
+      if (efecto) {
+
+        efecto.pause();
+
+        efecto.currentTime = 0;
+
+      }
+
+    });
+
+  sonido.volume = 0.70;
+
+  sonido.play().catch(error => {
+
+    console.error(
+      "Error en el efecto de sonido:",
+      error
+    );
+
+  });
 }
+
 
 
 // LANZAR PÉTALOS
 
 function lanzarPetalos(cantidad) {
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  if (reducirMovimiento.matches) return;
 
   for (let i = 0; i < cantidad; i++) {
 
@@ -358,25 +472,23 @@ function lanzarPetalos(cantidad) {
 }
 
 
+
 // CREAR PÉTALOS
 
 function crearPetalo() {
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  if (reducirMovimiento.matches) return;
 
-  const petalo = document.createElement("div");
+  const petalo =
+    document.createElement("div");
 
   petalo.classList.add("petalo");
 
-  petalo.style.left = Math.random() * 100 + "vw";
+  petalo.style.left =
+    Math.random() * 100 + "vw";
 
   petalo.style.animationDuration =
     Math.random() * 3 + 4 + "s";
-
-  petalo.style.transform =
-    `scale(${Math.random() * 0.6 + 0.7})`;
 
   document.body.appendChild(petalo);
 
@@ -388,13 +500,12 @@ function crearPetalo() {
 }
 
 
+
 // FUEGOS ARTIFICIALES
 
 function crearFuegosArtificiales() {
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  if (reducirMovimiento.matches) return;
 
   const colores = [
 
@@ -415,35 +526,55 @@ function crearFuegosArtificiales() {
         Math.random() * window.innerWidth;
 
       const centroY =
-        Math.random() * (window.innerHeight * 0.5);
+        Math.random() *
+        (window.innerHeight * 0.5);
 
       for (let i = 0; i < 60; i++) {
 
-        const fuego = document.createElement("div");
+        const fuego =
+          document.createElement("div");
 
         fuego.classList.add("fuego");
 
-        fuego.style.left = centroX + "px";
-        fuego.style.top = centroY + "px";
+        fuego.style.left =
+          centroX + "px";
+
+        fuego.style.top =
+          centroY + "px";
 
         const color =
-          colores[Math.floor(Math.random() * colores.length)];
+          colores[
+            Math.floor(
+              Math.random() * colores.length
+            )
+          ];
 
         fuego.style.background = color;
+
         fuego.style.color = color;
 
-        const angulo = Math.random() * Math.PI * 2;
+        const angulo =
+          Math.random() * Math.PI * 2;
 
-        const distancia = Math.random() * 220 + 80;
+        const distancia =
+          Math.random() * 220 + 80;
 
         fuego.style.setProperty(
+
           "--x",
-          Math.cos(angulo) * distancia + "px"
+
+          Math.cos(angulo) *
+          distancia + "px"
+
         );
 
         fuego.style.setProperty(
+
           "--y",
-          Math.sin(angulo) * distancia + "px"
+
+          Math.sin(angulo) *
+          distancia + "px"
+
         );
 
         document.body.appendChild(fuego);
@@ -462,10 +593,15 @@ function crearFuegosArtificiales() {
 }
 
 
+
 // PÉTALOS PERMANENTES
 
 setInterval(() => {
 
-  crearPetalo();
+  if (!document.hidden) {
+
+    crearPetalo();
+
+  }
 
 }, 1200);
