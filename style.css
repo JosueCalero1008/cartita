@@ -80,6 +80,21 @@ p {
   margin-bottom: 16px;
 }
 
+
+/* ETIQUETAS ROMÁNTICAS */
+
+.etiqueta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #b48120;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+
+/* SOBRE ORIGINAL */
+
 .sobre {
   width: 330px;
   height: 230px;
@@ -175,6 +190,9 @@ p {
   opacity: 0.95;
 }
 
+
+/* CARTA ORIGINAL SIN DESPLAZAMIENTO INTERNO */
+
 .marco-carta {
   position: relative;
   margin-top: 18px;
@@ -201,8 +219,9 @@ p {
 }
 
 .texto-carta {
-  max-height: 445px;
-  overflow-y: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
   padding: 30px 30px;
   text-align: left;
   border-radius: 14px;
@@ -219,7 +238,8 @@ p {
   font-size: 2rem;
   color: #5b4325;
   line-height: 1.6;
-  white-space: pre-line;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
 }
 
 .texto-carta::-webkit-scrollbar {
@@ -230,6 +250,9 @@ p {
   background: #d9a62f;
   border-radius: 12px;
 }
+
+
+/* BOTONES ORIGINALES */
 
 button {
   border: none;
@@ -250,16 +273,237 @@ button:hover {
   transform: scale(1.06);
 }
 
+button:active {
+  transform: scale(0.96);
+}
+
 .continuar-final {
   margin-top: 25px;
   animation: aparecer 1s ease;
 }
+
+
+/* NUEVA SECCIÓN: MIS OJITOS FAVORITOS */
+
+#ojitos {
+  padding-top: 10px;
+}
+
+.dedicatoria-ojitos {
+  max-width: 610px;
+  margin: 20px auto;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #5b4930;
+  text-align: center;
+}
+
+
+/* GALERÍA POLAROID */
+
+.galeria-anto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 12px;
+}
+
+.galeria-anto figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 10px 20px;
+  background: #fffdf7;
+  border: 1px solid rgba(217, 166, 47, 0.15);
+  border-radius: 7px;
+  box-shadow: 0 12px 28px rgba(150, 104, 18, 0.19);
+  transform: rotate(-3deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: aparecerFoto 0.8s ease both;
+}
+
+.galeria-anto figure:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.galeria-anto figure:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 18px 35px rgba(150, 104, 18, 0.28);
+  z-index: 5;
+}
+
+.galeria-anto figure::before {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 24px;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(255, 213, 100, 0.60);
+  border-radius: 3px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.galeria-anto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  display: block;
+  background: #fff3db;
+  border-radius: 4px;
+}
+
+.galeria-anto figcaption {
+  font-family: 'Parisienne', cursive;
+  font-size: 1.7rem;
+  color: #9a6700;
+  margin-top: 12px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.galeria-anto figure:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.galeria-anto figure:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.galeria-anto figure:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.galeria-anto figure:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.galeria-anto figure:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.galeria-anto figure:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.galeria-anto figure:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.galeria-anto figure:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+.galeria-anto figure:nth-child(9) {
+  animation-delay: 0.9s;
+}
+
+.foto-nueve {
+  grid-column: 1 / -1;
+  width: 48%;
+  justify-self: center;
+}
+
+
+/* CORAZÓN SEPARADOR */
+
+.separador-corazon {
+  font-size: 2.5rem;
+  color: #e990ad;
+  margin: 35px auto;
+  animation: latidoCorazon 1.8s ease-in-out infinite;
+}
+
+
+/* FOTO 10 DESTACADA */
+
+.foto-especial {
+  position: relative;
+  width: 100%;
+  margin: 25px auto;
+  padding: 35px 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 249, 220, 0.9),
+    rgba(255, 225, 238, 0.65)
+  );
+  border: 1px solid rgba(217, 166, 47, 0.22);
+  border-radius: 28px;
+  box-shadow: 0 15px 40px rgba(150, 104, 18, 0.13);
+}
+
+.polaroid-especial {
+  position: relative;
+  width: 90%;
+  max-width: 360px;
+  margin: 35px auto;
+  padding: 12px 12px 24px;
+  background: #fffdf7;
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgba(150, 104, 18, 0.24);
+  transform: rotate(-3deg);
+  transition: transform 0.5s ease;
+}
+
+.polaroid-especial::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 30px;
+  background: rgba(255, 201, 71, 0.65);
+  left: 50%;
+  top: -13px;
+  transform: translateX(-50%) rotate(4deg);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.polaroid-especial:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.polaroid-especial img {
+  width: 100%;
+  max-height: 500px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 5px;
+  background: #fff4df;
+}
+
+.polaroid-especial figcaption {
+  font-family: 'Parisienne', cursive;
+  color: #9a6700;
+  font-size: 2rem;
+  margin-top: 16px;
+}
+
+.foto-especial strong {
+  color: #9a6700;
+}
+
+
+/* PREGUNTA FINAL ORIGINAL */
 
 .pregunta-final {
   font-size: 1.35rem;
   font-weight: 700;
   color: #9a6700;
   margin-top: 10px;
+}
+
+.gran-pregunta {
+  font-family: 'Parisienne', cursive;
+  font-size: clamp(3rem, 8vw, 4.8rem);
+  color: #9a6700;
+  margin: 30px auto;
 }
 
 .botones-respuesta {
@@ -292,11 +536,17 @@ button:hover {
   z-index: 120;
 }
 
+
+/* BEBÉS FELIZ Y TRISTE */
+
 .foto-final {
+  display: block;
   width: 250px;
   max-width: 90%;
+  height: auto;
+  object-fit: contain;
   border-radius: 25px;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
   border: 6px solid white;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   animation: fotoAparece 1s ease;
@@ -311,6 +561,7 @@ button:hover {
   font-size: 1.05rem;
   color: #5b4930;
   font-weight: 500;
+  white-space: pre-wrap;
 }
 
 .frase-fuerte {
@@ -332,8 +583,11 @@ button:hover {
 }
 
 .oculto {
-  display: none;
+  display: none !important;
 }
+
+
+/* GIRASOLES ORIGINALES */
 
 .girasol {
   position: absolute;
@@ -345,6 +599,7 @@ button:hover {
   background-position: center;
   animation: girar 9s linear infinite;
   z-index: 3;
+  pointer-events: none;
   filter: drop-shadow(0 14px 18px rgba(120, 80, 10, 0.22));
 }
 
@@ -359,18 +614,29 @@ button:hover {
   animation-direction: reverse;
 }
 
+
+/* PÉTALOS DORADOS ORIGINALES */
+
 .petalo {
   position: fixed;
   top: -40px;
   width: 18px;
   height: 28px;
-  background: radial-gradient(circle at 30% 30%, #ffe98e, #ffcc2f, #d69200);
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffe98e,
+    #ffcc2f,
+    #d69200
+  );
   border-radius: 100% 0 100% 0;
   opacity: 0.85;
   z-index: 1;
   animation: caerPetalo linear forwards;
   pointer-events: none;
 }
+
+
+/* FUEGOS ARTIFICIALES ORIGINALES */
 
 .fuego {
   position: fixed;
@@ -383,12 +649,19 @@ button:hover {
   box-shadow: 0 0 12px currentColor;
 }
 
+
+/* ANIMACIONES */
+
 @keyframes caerPetalo {
   0% {
     transform: translateY(-50px) translateX(0) rotate(0deg);
     opacity: 0;
   }
-  10% { opacity: 0.9; }
+
+  10% {
+    opacity: 0.9;
+  }
+
   100% {
     transform: translateY(110vh) translateX(80px) rotate(420deg);
     opacity: 0;
@@ -400,6 +673,7 @@ button:hover {
     opacity: 1;
     transform: translate(0, 0) scale(1);
   }
+
   100% {
     opacity: 0;
     transform: translate(var(--x), var(--y)) scale(0.1);
@@ -407,18 +681,33 @@ button:hover {
 }
 
 @keyframes aparecerOverlay {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes zoomRomantico {
-  from { transform: scale(1); }
-  to { transform: scale(1.07); }
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.07);
+  }
 }
 
 @keyframes girar {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes aparecer {
@@ -426,6 +715,7 @@ button:hover {
     opacity: 0;
     transform: translateY(26px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -437,35 +727,73 @@ button:hover {
     opacity: 0;
     transform: scale(0.8) rotate(-5deg);
   }
+
   to {
     opacity: 1;
     transform: scale(1) rotate(0deg);
   }
 }
 
+@keyframes aparecerFoto {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes latidoCorazon {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+
+/* ADAPTACIÓN PARA CELULARES */
+
 @media (max-width: 600px) {
+
+  body {
+    padding: 15px;
+  }
+
   .contenedor {
     padding: 26px 18px;
     border-radius: 30px;
+    min-height: 600px;
   }
 
-  h1 { font-size: 2.3rem; }
-  h2 { font-size: 2.35rem; }
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  h2 {
+    font-size: 2.35rem;
+  }
 
   .sobre {
     width: 270px;
     height: 195px;
+    max-width: 100%;
   }
 
   .tapa {
-    width: 270px;
+    width: 100%;
     height: 110px;
   }
 
   .carta-preview {
-    width: 205px;
+    width: 76%;
     height: 125px;
-    left: 32px;
+    left: 12%;
     font-size: 1.5rem;
   }
 
@@ -483,9 +811,15 @@ button:hover {
     border-width: 98px 0 0 135px;
   }
 
+  .papel-carta {
+    padding: 14px;
+  }
+
   .texto-carta {
-    max-height: 430px;
-    padding: 24px 20px;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    padding: 24px 15px;
   }
 
   #textoCarta {
@@ -508,6 +842,91 @@ button:hover {
   }
 
   .botones-respuesta button {
-    width: 120px;
+    min-width: 115px;
+    width: auto;
+  }
+
+  button {
+    font-size: 0.85rem;
+    padding: 14px 21px;
+    max-width: 100%;
+  }
+
+  .etiqueta {
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+  }
+
+  .galeria-anto {
+    gap: 18px;
+    padding: 8px 2px;
+    margin: 30px auto;
+  }
+
+  .galeria-anto figure {
+    padding: 6px 6px 12px;
+  }
+
+  .galeria-anto figure::before {
+    width: 46px;
+    height: 18px;
+    top: -7px;
+  }
+
+  .galeria-anto figcaption {
+    font-size: 1.25rem;
+  }
+
+  .dedicatoria-ojitos {
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .foto-especial {
+    padding: 25px 12px;
+  }
+
+  .polaroid-especial {
+    width: 92%;
+    padding: 8px 8px 18px;
+  }
+
+  .polaroid-especial figcaption {
+    font-size: 1.7rem;
+  }
+
+  .gran-pregunta {
+    font-size: 3.5rem;
+  }
+
+  .pregunta-final {
+    font-size: 1.05rem;
+  }
+
+  .mensaje-final {
+    padding: 18px 12px;
+  }
+
+  .texto-final {
+    font-size: 0.95rem;
+  }
+
+  .firma {
+    font-size: 1.8rem;
+  }
+}
+
+
+/* REDUCIR ANIMACIONES SI EL DISPOSITIVO LO SOLICITA */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
