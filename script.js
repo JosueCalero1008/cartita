@@ -127,18 +127,44 @@ function iniciarMusicaFinal() {
   const instrumental = document.getElementById("musicaCarta");
   const comoTu = document.getElementById("musicaFinal");
 
-  apagarAudioSuave(instrumental, () => {
+  comoTu.currentTime = 0;
+  comoTu.volume = 0;
 
-    comoTu.currentTime = 0;
-    comoTu.volume = 0.38;
+  comoTu.play().catch(() => {});
 
-    comoTu.play().catch(() => {});
+  const fade = setInterval(() => {
 
-  });
+    instrumental.volume = Math.max(
+      0,
+      instrumental.volume - 0.04
+    );
+
+    comoTu.volume = Math.min(
+      0.38,
+      comoTu.volume + 0.04
+    );
+
+    if (instrumental.volume === 0) {
+
+      instrumental.pause();
+      instrumental.currentTime = 0;
+
+    }
+
+    if (
+      comoTu.volume >= 0.38 &&
+      instrumental.volume === 0
+    ) {
+
+      clearInterval(fade);
+
+    }
+
+  }, 150);
 }
 
 
-// ABRIR SOBRE Y MOSTRAR CARTA COMPLETA
+// ABRIR SOBRE SIN ESCRITURA AUTOMÁTICA
 
 function abrirSobre() {
 
@@ -150,8 +176,6 @@ function abrirSobre() {
 
   setTimeout(() => {
 
-    mostrarPantalla("carta");
-
     if (!cartaEscrita) {
 
       cartaEscrita = true;
@@ -160,43 +184,38 @@ function abrirSobre() {
 
       texto.textContent = cartaCompleta;
 
-      texto.style.whiteSpace = "pre-wrap";
-
-      const caja = texto.closest(".texto-carta");
-
-      if (caja) {
-        caja.scrollTop = 0;
-      }
-
-      texto.animate(
-        [
-          { opacity: 0 },
-          { opacity: 1 }
-        ],
-        {
-          duration: 1500,
-          fill: "forwards"
-        }
-      );
-
       document.getElementById("continuarFinal")
         .classList.remove("oculto");
 
-      lanzarPetalos(30);
-
     }
+
+    mostrarPantalla("carta");
+
+    lanzarPetalos(25);
 
   }, 1400);
 }
 
 
-// IR A LA PREGUNTA FINAL
+// MOSTRAR GALERÍA
+
+function irAOjitos() {
+
+  mostrarPantalla("ojitos");
+
+  lanzarPetalos(35);
+}
+
+
+// MOSTRAR PREGUNTA FINAL
 
 function irAlFinal() {
 
   mostrarPantalla("final");
 
   iniciarMusicaFinal();
+
+  lanzarPetalos(25);
 }
 
 
@@ -210,9 +229,14 @@ function mostrarPantalla(id) {
 
   });
 
-  document.getElementById(id).classList.add("activa");
+  document.getElementById(id)
+    .classList.add("activa");
 
-  window.scrollTo(0, 0);
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "instant"
+  });
 }
 
 
@@ -241,11 +265,7 @@ function respuestaSi() {
 
     siEscrito = true;
 
-    escribirTexto(
-
-      "textoSi",
-
-      `No sabes lo feliz que me hace saber que tú también quieres intentarlo.
+    document.getElementById("textoSi").textContent = `No sabes lo feliz que me hace saber que tú también quieres intentarlo.
 
 Después de ocho meses, por fin tenemos la oportunidad de escribir esa historia que tantas veces imaginé.
 
@@ -259,13 +279,14 @@ Que esta vez sea diferente.
 Que esta vez sea bonito.
 Que esta vez sea nuestra historia.
 
-Te amo, mi churona favorita. ❤️`,
-
-      30
-
-    );
+Te amo, mi churona favorita. ❤️`;
 
   }
+
+  document.getElementById("mensajeSi").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 
@@ -284,57 +305,31 @@ function respuestaNo() {
   document.getElementById("mensajeSi")
     .classList.add("oculto");
 
-  lanzarPetalos(35);
+  lanzarPetalos(15);
 
   if (!noEscrito) {
 
     noEscrito = true;
 
-    escribirTexto(
-
-      "textoNo",
-
-      "Gracias por tomarte el tiempo de leer todo lo que siento por ti. Hice esta carta con mucho amor y sinceridad. Respeto tu decisión y agradezco todos los momentos que hemos compartido, Anto. 🤍",
-
-      30
-
-    );
+    document.getElementById("textoNo").textContent =
+      "Gracias por tomarte el tiempo de leer todo lo que siento por ti. Hice esta carta con mucho amor y sinceridad. Respeto tu decisión y agradezco todos los momentos que hemos compartido, Anto. 🤍";
 
   }
+
+  document.getElementById("mensajeNo").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 
-// TRANSICIÓN SUAVE ENTRE CANCIONES
-
-function apagarAudioSuave(audio, callback) {
-
-  const fade = setInterval(() => {
-
-    if (audio.volume > 0.05) {
-
-      audio.volume = Math.max(0, audio.volume - 0.05);
-
-    } else {
-
-      audio.pause();
-      audio.currentTime = 0;
-      audio.volume = 0.32;
-
-      clearInterval(fade);
-
-      if (callback) callback();
-
-    }
-
-  }, 150);
-}
-
-
-// REPRODUCIR EFECTOS DE SONIDO
+// EFECTOS DE SONIDO
 
 function reproducirSonido(id) {
 
   const sonido = document.getElementById(id);
+
+  if (!sonido) return;
 
   sonido.currentTime = 0;
   sonido.volume = 0.75;
@@ -343,45 +338,13 @@ function reproducirSonido(id) {
 }
 
 
-// EFECTO DE ESCRITURA SOLO PARA RESPUESTAS FINALES
-
-function escribirTexto(id, texto, velocidad, callback) {
-
-  const elemento = document.getElementById(id);
-
-  elemento.textContent = "";
-
-  elemento.style.whiteSpace = "pre-wrap";
-
-  const caracteres = Array.from(texto);
-
-  let i = 0;
-
-  function escribir() {
-
-    if (i < caracteres.length) {
-
-      elemento.textContent += caracteres[i];
-
-      i++;
-
-      setTimeout(escribir, velocidad);
-
-    } else {
-
-      if (callback) callback();
-
-    }
-
-  }
-
-  escribir();
-}
-
-
 // LANZAR PÉTALOS
 
 function lanzarPetalos(cantidad) {
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
 
   for (let i = 0; i < cantidad; i++) {
 
@@ -398,6 +361,10 @@ function lanzarPetalos(cantidad) {
 // CREAR PÉTALOS
 
 function crearPetalo() {
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
 
   const petalo = document.createElement("div");
 
@@ -425,6 +392,10 @@ function crearPetalo() {
 
 function crearFuegosArtificiales() {
 
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
   const colores = [
 
     "#ff4f9a",
@@ -446,7 +417,7 @@ function crearFuegosArtificiales() {
       const centroY =
         Math.random() * (window.innerHeight * 0.5);
 
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 60; i++) {
 
         const fuego = document.createElement("div");
 
@@ -463,7 +434,7 @@ function crearFuegosArtificiales() {
 
         const angulo = Math.random() * Math.PI * 2;
 
-        const distancia = Math.random() * 250 + 100;
+        const distancia = Math.random() * 220 + 80;
 
         fuego.style.setProperty(
           "--x",
@@ -491,7 +462,7 @@ function crearFuegosArtificiales() {
 }
 
 
-// PÉTALOS PERMANENTES DE FONDO
+// PÉTALOS PERMANENTES
 
 setInterval(() => {
 
