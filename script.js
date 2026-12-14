@@ -2,45 +2,67 @@ let cartaEscrita = false;
 let siEscrito = false;
 let noEscrito = false;
 
-const cartaCompleta = `Si soy sincero, nunca imaginé que terminarías siendo una persona tan importante para mí. Al principio eras alguien más con quien hablaba, alguien que me llamaba la atención, pero con el tiempo te fuiste convirtiendo en alguien que ocupa un lugar muy especial en mi corazón.
+const cartaCompleta = `Para mi churona favorita. ❤️
 
-Capaz te acuerdes de la llamada de ayer, donde te conté algunas cosas que siento por ti, pero la verdad es que hay muchas que todavía no he sabido expresar bien. Por eso hice esto, porque quería que vieras con calma todo lo que llevo dentro.
+Anto, si pudieras entrar por un instante en mis pensamientos, entenderías que no existen palabras suficientes para expresar todo lo que siento por ti. Y es que hay sentimientos tan grandes que las palabras terminan quedándose pequeñas.
 
-Me gusta hablar contigo. Me gusta escucharte. Me gusta cuando te ríes, cuando me cuentas cosas de tu día y cuando simplemente estamos ahí compartiendo cualquier momento. Me gusta tu voz, porque tiene esa forma de tranquilizarme y hacerme sentir bien incluso en los días complicados.
+Han pasado ocho meses desde que te conocí, y aunque la primera vez las cosas no pudieron darse como yo hubiera querido, mis sentimientos por ti nunca desaparecieron.
 
-Y sí, también me gusta todo de ti. Tus cachetitos hermosos que me dan ganas de abrazarte, tu sonrisa, tu boquita, tu nariz, tus ojos y esa forma tan única que tienes de ser tú. Me encanta mi morenita preciosa, porque no solo me gusta por fuera, sino por la persona increíble que he ido conociendo poco a poco.
+Siempre estuve enamorado de ti, incluso cuando no sabía si algún día tendría la oportunidad de estar a tu lado.
 
-Y tal vez no te lo digo lo suficiente, pero me encanta la manera en que haces que mis días se sientan diferentes. Hay personas que llegan y pasan, pero tú llegaste y poco a poco te fuiste quedando en mis pensamientos, en mis sonrisas y en esos momentos donde sin darme cuenta termino pensando en ti.
+No sabes cuántas veces imaginé este momento, cuántas veces deseé que la vida nos diera otra oportunidad y cuántas veces pensé en lo bonito que sería poder estar contigo.
 
-Sé que he cometido errores. Lo de Quito es algo de lo que me arrepiento porque entiendo que te pude hacer sentir mal. No puedo cambiar lo que pasó, pero sí puedo demostrarte con hechos que aprendí de ello. Porque cuando alguien te importa de verdad, no quieres seguir cometiendo los mismos errores.
+Y ahora que la vida nos está dando otra oportunidad, quiero hacer las cosas bien contigo.
 
-Quiero que sepas que mis intenciones contigo son sinceras. No estoy aquí para jugar contigo ni para hacerte perder el tiempo. Estoy aquí porque te quiero, porque me haces feliz y porque cada día que pasa me gusta más la idea de seguir construyendo algo bonito contigo.
+Déjame ser el hombre que te ame bonito, el que te dé los buenos días y las buenas noches, el que te recuerde lo hermosa que eres incluso cuando tú misma no puedas verlo.
 
-También quiero que sepas que cuando pienso en ti, no pienso solamente en el presente. Pienso en todos esos momentos bonitos que me gustaría vivir contigo. Pienso en las aventuras que podríamos tener, en las risas que podríamos compartir y en todos esos recuerdos que algún día podríamos mirar hacia atrás y decir: “qué bonito fue vivir todo eso juntos”.
+Déjame ser quien escuche tus problemas, quien cuide tu corazón y quien encuentre la felicidad en verte sonreír.
 
-Me gustaría acompañarte en tus días buenos y también en los difíciles. Ser esa persona con la que puedas contar, que te escuche cuando necesites hablar, que te apoye cuando tengas dudas y que celebre contigo cada una de tus alegrías.
+Quiero estar presente en tus mejores momentos, pero, sobre todo, en aquellos días en los que sientas que nada está bien.
 
-Me gustaría crear momentos inolvidables contigo. Viajes, caminatas, salidas improvisadas, conversaciones hasta tarde, abrazos largos y todas esas pequeñas cosas que terminan convirtiéndose en los recuerdos más valiosos.
+Quiero abrazarte cuando las palabras sobren y recordarte que no tienes que enfrentarlo todo sola.
 
-Quiero ser ese chico que te quiera bonito, que te respete, que te cuide y que te valore como mereces. Quiero ser alguien que te haga sentir especial todos los días, porque sinceramente creo que eres una persona increíble.
+Quiero conocer tus sueños, tus miedos, tus inseguridades, tus manías y cada pequeño detalle que te hace ser tú.
 
-Y aunque todavía estamos escribiendo nuestra historia, quiero que sepas algo muy importante: cuando estoy contigo no necesito mirar a nadie más. Mis ojos, mi atención y mi cariño están puestos en ti. Porque de verdad me importas y porque cada día descubro algo nuevo que me gusta de ti.
+Quiero aprender a amarte de la manera en que tu corazón merece ser amado.
 
-Lo más bonito de todo esto es que todavía te estoy conociendo. Todavía me quedan muchas cosas por descubrir de ti, muchas risas por escuchar, muchas historias por conocer y muchos momentos por vivir a tu lado.
+No quiero llenarte de promesas bonitas, quiero demostrarte con hechos que mis sentimientos son sinceros. Quiero que nunca tengas que preguntarte cuánto me importas ni dudar del amor que siento por ti.
 
-No sé qué nos depare el futuro, pero sí sé una cosa: me encanta conocerte, me encanta compartir momentos contigo y me encantaría seguir escribiendo esta historia a tu lado.
+No te prometo una historia perfecta, pero sí un corazón dispuesto a amarte, respetarte, comprenderte y aprender contigo.
 
-Gracias por aparecer en mi vida, amor. ❤️
+Quiero compartir contigo esos pequeños momentos que hacen que la vida sea más bonita. Quiero nuestras conversaciones hasta tarde, nuestras salidas improvisadas, nuestros abrazos largos y esas risas que algún día se convertirán en nuestros mejores recuerdos.
 
-Y si me preguntas qué quiero ahora...
+Quiero que algún día entiendas por qué, entre tantas personas, mi corazón siempre terminó pensando en ti.
 
-Quiero seguir conociéndote.
-Quiero seguir haciéndote sonreír.
-Quiero seguir creando recuerdos contigo.
-Quiero seguir llenando nuestros días de momentos bonitos.
-Y quiero seguir construyendo algo especial a tu lado.
+Le pido a Dios que me permita compartir muchos momentos a tu lado, que nos dé la oportunidad de construir algo bonito y que nos enseñe a cuidar lo que sentimos el uno por el otro.
 
-Porque sinceramente creo que apenas estamos comenzando. ❤️`;
+Y si alguien me preguntara si valió la pena esperar tanto por ti, respondería que sí, porque incluso sin saber si algún día estaríamos juntos, mi corazón nunca dejó de elegirte.
+
+Todavía no tenemos nuestra primera fotografía juntos, pero sueño con el día en que esa imagen que creé de nosotros deje de ser imaginaria y se convierta en el primero de tantos recuerdos a tu lado.
+
+Ojalá algún día podamos volver a leer esta carta juntos, abrazarnos y sonreír al recordar cómo comenzó nuestra historia.
+
+Te amo, Anto.
+
+Y si tuviera que volver a esperar otros ocho meses para tener la oportunidad de estar contigo, lo haría, porque hay personas por las que vale la pena esperar, y para mí, tú eres esa persona.
+
+Déjame demostrarte con el tiempo todo aquello que hoy mi corazón siente y que mis palabras no consiguen explicar.
+
+Quiero ser tu compañero.
+Quiero ser tu apoyo.
+Quiero ser tu lugar seguro.
+Quiero ser el motivo de muchas de tus sonrisas.
+Quiero construir una historia bonita contigo.
+
+Porque después de ocho meses, entre tantos pensamientos, tantos deseos y tantas oportunidades que imaginé, sigues siendo tú.
+
+Tú, mi churona favorita.
+Tú, la niña que tanto esperé.
+Tú, la persona con la que quiero intentarlo de verdad.
+
+Te amo muchísimo, mi Anto preciosa. ❤️
+
+Con amor, el chico que nunca dejó de estar enamorado de ti.`;
 
 function iniciarExperiencia() {
   iniciarMusicaCarta();
@@ -119,7 +141,7 @@ function respuestaSi() {
     siEscrito = true;
     escribirTexto(
       "textoSi",
-      "Entonces... sigamos escribiendo esta historia juntos 🤍",
+      "Después de ocho meses, comienza una nueva historia. Gracias por darme la oportunidad de amarte bonito, mi churona favorita. Quiero que este sea el comienzo de muchos momentos hermosos juntos. Te amo, Anto. ❤️",
       55
     );
   }
@@ -139,7 +161,7 @@ function respuestaNo() {
     noEscrito = true;
     escribirTexto(
       "textoNo",
-      "Bueno... voy a fingir que no vi eso jajaja. Pero igual gracias por leer esto, porque lo hice con mucho cariño y con todo lo que siento por ti.",
+      "Gracias por leer todo lo que mi corazón quería decirte. Hice esta carta con mucho amor y sinceridad. Sea cual sea tu respuesta, respeto lo que sientes, Anto. ❤️",
       45
     );
   }
